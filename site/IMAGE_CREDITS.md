@@ -16,9 +16,6 @@ Files are stored locally in `src/assets/images/` and converted to responsive Web
 | cat-suits.jpg | Suits, Coats & Blazers | Bundo Kim | https://unsplash.com/photos/man-in-black-suit-jacket-ClvwtweQGB8 | https://unsplash.com/license |
 | cat-everyday.jpg | Everyday Clothing | Nimble Made | https://unsplash.com/photos/white-button-up-shirt-on-brown-wooden-table-7RIMS-NMsbc | https://unsplash.com/license |
 | cat-winter.jpg | Jackets & Winter Wear | Amanda Vick | https://unsplash.com/photos/one-cowboy-hat-and-five-jackets-hanged-on-clothes-rack-ohWf6YuzOQk | https://unsplash.com/license |
-| cat-home.jpg | Home Textiles | Kateryna Hliznitsova | https://unsplash.com/photos/a-close-up-of-a-bed-with-a-white-sheet-2NDtPNiLcD0 | https://unsplash.com/license |
-| cat-bridal.jpg | Bridal & Occasion Wear | Not yet confirmed | https://images.unsplash.com/photo-1677691257363-eebd2abeafec (photo page not yet located) | https://unsplash.com/license (to confirm on photo page) |
+| cat-home.jpg | Home Textiles | Renae Reji | https://unsplash.com/photos/white-cotton-sheets-with-soft-folds-xwq4rmDWWb4 | https://unsplash.com/license |
+| cat-bridal.jpg | Bridal & Occasion Wear | Raju Kumar | https://unsplash.com/photos/woman-in-red-bridal-lehenga-hhTjfYS0kwM | https://unsplash.com/license |
 
-## Outstanding
-- `cat-bridal.jpg`: the photo page and photographer could not be located in Phase 02. Confirm the
-  photographer from the source URL before launch, or replace the image.

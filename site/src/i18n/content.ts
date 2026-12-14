@@ -21,11 +21,11 @@ const en = {
     enquiry: (item: string) => `Namaste R K Dryers, I would like to enquire about dry cleaning for ${item}. Could you please confirm the estimated charges and turnaround time?`,
     items: [
       { title: 'Sarees & Delicate Fabrics', desc: 'Silks, chiffons, georgettes and hand-woven borders, handled one piece at a time.', alt: 'Folded silk saree in red with a woven green and gold pallu', item: 'sarees and delicate fabrics' },
-      { title: 'Bridal & Occasion Wear', desc: 'Lehengas, gowns and embellished pieces that carry the memory of a day.', alt: 'Bride wearing a red lehenga with dense gold embroidery and a matching dupatta', item: 'bridal and occasion wear' },
+      { title: 'Bridal & Occasion Wear', desc: 'Lehengas, gowns and embellished pieces that carry the memory of a day.', alt: 'Bride holding a sheer embroidered red veil over her lehenga', item: 'bridal and occasion wear' },
       { title: 'Suits, Coats & Blazers', desc: 'Tailoring kept sharp, with attention to structure and finish.', alt: 'Checked tailored suit jacket with a bow tie displayed on a mannequin', item: 'suits, coats and blazers' },
       { title: 'Everyday Clothing', desc: 'Shirts, trousers, kurtas and jeans — the clothes you wear most, cared for properly.', alt: 'Folded cotton shirts in grey, white and plum laid out on a wooden table', item: 'everyday clothing' },
       { title: 'Jackets & Winter Wear', desc: 'Woollens, jackets and heavier layers, ready for the season.', alt: 'Row of jackets and coats hanging on a clothes rail', item: 'jackets and winter wear' },
-      { title: 'Home Textiles', desc: 'Bedsheets, blankets and curtains.', alt: 'Soft ivory bed linen gathered in natural folds', item: 'home textiles such as bedsheets, blankets and curtains' },
+      { title: 'Home Textiles', desc: 'Bedsheets, blankets and curtains.', alt: 'White cotton bed sheets with soft folds', item: 'home textiles such as bedsheets, blankets and curtains' },
     ],
   },
   special: {
@@ -106,7 +106,7 @@ const hi: Content = {
     enquiry: (item: string) => `नमस्ते R K Dryers, मुझे ${item} की ड्राई क्लीनिंग के बारे में जानकारी चाहिए। कृपया अनुमानित शुल्क और कपड़े तैयार होने का समय बताएं।`,
     items: [
       { title: 'साड़ियाँ और नाज़ुक कपड़े', desc: 'सिल्क, शिफ़ॉन, जॉर्जेट और हाथ से बुने बॉर्डर — हर कपड़ा अलग से संभाला जाता है।', alt: 'हरे और सुनहरे बुने पल्लू वाली लाल रेशमी साड़ी, तह की हुई', item: 'साड़ियों और नाज़ुक कपड़ों' },
-      { title: 'शादी और खास मौकों के कपड़े', desc: 'लहंगे, गाउन और कढ़ाई वाले कपड़े, जिनसे किसी खास दिन की यादें जुड़ी हैं।', alt: 'घनी सुनहरी कढ़ाई वाला लाल लहंगा और दुपट्टा पहने दुल्हन', item: 'शादी और खास मौकों के कपड़ों' },
+      { title: 'शादी और खास मौकों के कपड़े', desc: 'लहंगे, गाउन और कढ़ाई वाले कपड़े, जिनसे किसी खास दिन की यादें जुड़ी हैं।', alt: 'लाल लहंगे में कढ़ाई वाला दुपट्टा थामे दुल्हन', item: 'शादी और खास मौकों के कपड़ों' },
       { title: 'सूट, कोट और ब्लेज़र', desc: 'टेलरिंग की बनावट और फ़िनिश का पूरा ध्यान।', alt: 'पुतले पर बो टाई के साथ चेक वाला सिला हुआ सूट जैकेट', item: 'सूट, कोट और ब्लेज़र' },
       { title: 'रोज़मर्रा के कपड़े', desc: 'शर्ट, पतलून, कुर्ते और जींस — जो कपड़े आप सबसे ज़्यादा पहनते हैं, उनकी भी पूरी देखभाल।', alt: 'लकड़ी की मेज़ पर तह की हुई ग्रे, सफ़ेद और बैंगनी सूती शर्टें', item: 'रोज़मर्रा के कपड़ों' },
       { title: 'जैकेट और सर्दियों के कपड़े', desc: 'ऊनी कपड़े, जैकेट और भारी कपड़े, मौसम के लिए तैयार।', alt: 'कपड़ों के रैक पर टंगी जैकेट और कोट की कतार', item: 'जैकेट और सर्दियों के कपड़ों' },
