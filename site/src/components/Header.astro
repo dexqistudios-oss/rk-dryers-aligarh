@@ -1,0 +1,37 @@
+---
+import Logo from './brand/Logo.astro';
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import { links } from '../config/business';
+import { t as tr, getLang } from '../i18n';
+import { content } from '../i18n/content';
+import { nav } from '../config/nav';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+const ui = content[lang].ui;
+---
+<header class="header" data-header data-testid="site-header">
+  <div class="wrap">
+    <Logo />
+    <nav class="nav" aria-label={ui.primaryNav}>
+      {nav.map((n) => <a class="link-u" href={n.href} data-testid={`nav-${n.key}`}>{t(`nav.${n.key}`)}</a>)}
+    </nav>
+    <div class="header__actions">
+      <LangSwitch />
+      <a class="btn btn--ghost btn--sm" href={links.tel} data-testid="header-call-btn"><Icon name="phone" />{t('cta.call')}</a>
+      <a class="btn btn--sm" href={links.whatsapp(t('wa.quote'))} target="_blank" rel="noopener" data-testid="header-whatsapp-btn"><Icon name="whatsapp" />{t('cta.whatsapp')}</a>
+    </div>
+    <div class="header__mobile">
+      <LangSwitch compact />
+      <button class="menu-btn" type="button" aria-label={ui.menu} aria-expanded="false" aria-controls="mobile-nav" data-menu-btn data-testid="mobile-menu-btn"><span></span></button>
+    </div>
+  </div>
+</header>
+<nav id="mobile-nav" class="mnav" aria-label={ui.mobileNav} inert data-testid="mobile-nav">
+  <LangSwitch />
+  {nav.map((n, i) => <a class="mnav__link" href={n.href} data-testid={`mnav-${n.key}`}>{t(`nav.${n.key}`)}<span>0{i + 1}</span></a>)}
+  <div class="mnav__cta">
+    <a class="btn btn--ghost" href={links.tel}><Icon name="phone" />{t('cta.call')}</a>
+    <a class="btn" href={links.whatsapp(t('wa.quote'))} target="_blank" rel="noopener"><Icon name="whatsapp" />{t('cta.whatsapp')}</a>
+  </div>
+</nav>

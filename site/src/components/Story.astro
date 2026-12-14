@@ -1,0 +1,22 @@
+---
+import Monogram from './brand/Monogram.astro';
+import { getLang } from '../i18n';
+import { content } from '../i18n/content';
+const c = content[getLang(Astro.url)].story;
+---
+<section id="story" class="section story" aria-labelledby="story-title" data-testid="story-section">
+  <Monogram class="story__mark" />
+  <div class="wrap story__grid">
+    <div data-reveal>
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="story-title" class="h2">{c.h2[0]}<em>{c.h2[1]}</em>{c.h2[2]}</h2>
+      <p class="story__quote" style="margin-top:2.5rem">{c.quote[0]}<em>{c.quote[1]}</em>{c.quote[2]}</p>
+    </div>
+    <div class="story__body" data-reveal>
+      {c.paras.map((p) => <p>{p}</p>)}
+      <dl class="story__facts">
+        {c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import Monogram from './Monogram.astro';
+import { getLang, localePath } from '../../i18n';
+import { content } from '../../i18n/content';
+interface Props { sub?: boolean }
+const { sub = true } = Astro.props;
+const lang = getLang(Astro.url);
+const ui = content[lang].ui;
+---
+<a class="brand" href={`${localePath(lang, '/')}#top`} aria-label={ui.logo} data-testid="brand-logo">
+  <Monogram />
+  <span class="brand__word">R K DRYERS{sub && <small>{ui.logoSub}</small>}</span>
+</a>

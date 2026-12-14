@@ -1,0 +1,74 @@
+---
+import '../styles/pickup.css';
+import Icon from './Icon.astro';
+import { t as tr, getLang } from '../i18n';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+---
+<dialog class="pickup-dlg" aria-labelledby="pk-title" aria-describedby="pk-desc" data-pickup-dialog data-testid="pickup-dialog">
+  <form class="pk" method="dialog" novalidate data-pickup-form>
+    <header class="pk__head">
+      <div>
+        <p class="eyebrow">{t('pk.eyebrow')}</p>
+        <h2 id="pk-title" class="pk__title">{t('pk.title')}</h2>
+      </div>
+      <button type="button" class="pk__close" aria-label={t('pk.close')} data-pickup-close data-testid="pickup-close-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+    <p id="pk-desc" class="pk__desc">{t('pk.desc')}</p>
+
+    <div class="pk__body">
+      <div class="pk__field">
+        <label for="pk-name">{t('pk.name')} <span class="pk__req" aria-hidden="true">*</span></label>
+        <input id="pk-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="pk-name-err" data-testid="pickup-name-input" />
+        <p id="pk-name-err" class="pk__err" data-err="name"></p>
+      </div>
+      <div class="pk__field">
+        <label for="pk-locality">{t('pk.locality')} <span class="pk__req" aria-hidden="true">*</span></label>
+        <input id="pk-locality" name="locality" type="text" autocomplete="address-level3" maxlength="80" required placeholder={t('pk.localityHint')} aria-describedby="pk-locality-err" data-testid="pickup-locality-input" />
+        <p id="pk-locality-err" class="pk__err" data-err="locality"></p>
+      </div>
+      <div class="pk__field">
+        <label for="pk-landmark">{t('pk.landmark')} <span class="pk__opt">{t('pk.optional')}</span></label>
+        <input id="pk-landmark" name="landmark" type="text" maxlength="80" data-testid="pickup-landmark-input" />
+      </div>
+      <div class="pk__field">
+        <label for="pk-date">{t('pk.date')} <span class="pk__opt">{t('pk.optional')}</span></label>
+        <input id="pk-date" name="date" type="date" aria-describedby="pk-date-hint pk-date-err" data-testid="pickup-date-input" />
+        <p id="pk-date-hint" class="pk__hint">{t('pk.dateHint')}</p>
+        <p id="pk-date-err" class="pk__err" data-err="date"></p>
+      </div>
+      <fieldset class="pk__field pk__service">
+        <legend>{t('pk.service')}</legend>
+        <label class="pk__radio"><input type="radio" name="service" value="standard" checked data-testid="pickup-service-standard" /><span>{t('pk.standard')}<small>{t('pk.standardHint')}</small></span></label>
+        <label class="pk__radio"><input type="radio" name="service" value="express" data-testid="pickup-service-express" /><span>{t('pk.express')}<small>{t('pk.expressHint')}</small></span></label>
+      </fieldset>
+      <div class="pk__field">
+        <label for="pk-notes">{t('pk.notes')} <span class="pk__opt">{t('pk.optional')}</span></label>
+        <textarea id="pk-notes" name="notes" rows="3" maxlength="500" placeholder={t('pk.notesHint')} data-testid="pickup-notes-input"></textarea>
+      </div>
+
+      <section class="pk__garments" aria-labelledby="pk-g-title" data-testid="pickup-garments">
+        <div class="pk__garments-head">
+          <h3 id="pk-g-title">{t('pk.garments')}</h3>
+          <a href="#pricing" class="pk__edit link-u" data-pickup-edit data-testid="pickup-edit-garments">{t('pk.edit')}</a>
+        </div>
+        <ul class="pk__lines" data-pickup-lines></ul>
+        <p class="pk__total" data-pickup-total hidden></p>
+        <p class="pk__none" data-pickup-none>{t('pk.noGarments')}</p>
+      </section>
+
+      <p class="pk__disclaimer" data-testid="pickup-disclaimer">{t('pk.disclaimer')}</p>
+    </div>
+
+    <footer class="pk__foot">
+      <button type="submit" class="btn pk__submit" data-testid="pickup-whatsapp-btn"><Icon name="whatsapp" />{t('pk.continue')}</button>
+      <button type="button" class="btn btn--ghost" data-pickup-copy data-testid="pickup-copy-btn">{t('pk.copy')}</button>
+      <p class="pk__status" role="status" aria-live="polite" data-pickup-status data-testid="pickup-status"></p>
+    </footer>
+  </form>
+</dialog>
+<script>
+  import '../scripts/pickup.ts';
+</script>

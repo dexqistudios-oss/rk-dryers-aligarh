@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { business, fullAddress, links } from '../config/business';
+import { pricing } from '../data/pricing';
+import { enabledLangs, htmlLang, ogLocale, localePath, type Lang } from '../i18n';
+import { content } from '../i18n/content';
+
+interface Props { lang: Lang; path?: string; ogImage?: string }
+const { lang, path = '/', ogImage } = Astro.props;
+const { title, description } = content[lang].seo;
+const site = business.siteUrl;
+const urlFor = (l: Lang) => `${site}${localePath(l, path)}`;
+const canonical = site ? urlFor(lang) : '';
+const ogImageUrl = site && ogImage ? new URL(ogImage, site).href : '';
+const prices = pricing.map((p) => p.startingPrice);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DryCleaningOrLaundry',
+  name: business.name,
+  slogan: business.tagline,
+  foundingDate: String(business.established),
+  telephone: business.phoneE164,
+  ...(site ? { url: `${site}/`, '@id': `${site}/#business` } : {}),
+  ...(ogImageUrl ? { image: ogImageUrl } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${business.address.line1}, ${business.address.line2}`,
+    addressLocality: business.address.locality,
+    addressRegion: business.address.region,
+    postalCode: business.address.postalCode,
+    addressCountry: business.address.country,
+  },
+  areaServed: { '@type': 'City', name: 'Aligarh' },
+  hasMap: links.maps,
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: business.hours.days, opens: business.hours.opens, closes: business.hours.closes }],
+  paymentAccepted: business.payments.join(', '),
+  currenciesAccepted: 'INR',
+  priceRange: `₹${Math.min(...prices)}–₹${Math.max(...prices)}+`,
+};
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
+    {site && enabledLangs.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={urlFor(l)} />)}
+    {site && <link rel="alternate" hreflang="x-default" href={urlFor('en')} />}
+    <meta name="theme-color" content="#0B1B32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {enabledLangs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ready', 'no-motion');
+      setTimeout(function () { document.documentElement.classList.add('ready'); }, 3200);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{content[lang].ui.skip}</a>
+    <slot />
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+import { getLang } from '../i18n';
+import { content } from '../i18n/content';
+const c = content[getLang(Astro.url)].how;
+const steps = c.steps;
+---
+<section class="section" aria-labelledby="how-title" data-testid="how-it-works-section">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h2 id="how-title" class="h2">{c.h2[0]}<em>{c.h2[1]}</em>{c.h2[2]}</h2>
+      </div>
+    </div>
+    <div class="steps-wrap">
+    <span class="steps__rule-base" aria-hidden="true"></span>
+    <span class="steps__rule" aria-hidden="true"></span>
+    <ol class="steps" data-reveal data-stagger>
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="step__n" aria-hidden="true">0{i + 1}</span>
+          <div><h3>{s.title}</h3><p>{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+    </div>
+    <p class="note" data-reveal>{c.note}</p>
+  </div>
+</section>
+<style>
+  .steps-wrap { position: relative; }
+</style>

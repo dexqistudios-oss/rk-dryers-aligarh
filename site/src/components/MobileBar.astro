@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { links } from '../config/business';
+import { t as tr, getLang } from '../i18n';
+import { content } from '../i18n/content';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+---
+<nav class="mbar" aria-label={content[lang].ui.quickActions} data-testid="mobile-action-bar">
+  <a href={links.tel} data-testid="mbar-call"><Icon name="phone" />{t('cta.call').split(' ')[0]}</a>
+  <a href={links.whatsapp(t('wa.quote'))} target="_blank" rel="noopener" data-testid="mbar-whatsapp"><Icon name="whatsapp" />{t('cta.whatsapp')}</a>
+  <a class="mbar__primary" href="#pricing" data-testid="mbar-quote"><Icon name="quote" /><span data-mbar-quote-label>{t('cta.getQuote')}</span></a>
+</nav>

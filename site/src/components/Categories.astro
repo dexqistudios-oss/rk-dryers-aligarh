@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { links } from '../config/business';
+import saree from '../assets/images/cat-saree.jpg';
+import bridal from '../assets/images/cat-bridal.jpg';
+import suits from '../assets/images/cat-suits.jpg';
+import everyday from '../assets/images/cat-everyday.jpg';
+import winter from '../assets/images/cat-winter.jpg';
+import home from '../assets/images/cat-home.jpg';
+import { getLang } from '../i18n';
+import { content } from '../i18n/content';
+const s = content[getLang(Astro.url)].services;
+const enquiry = (item: string) => links.whatsapp(s.enquiry(item));
+const media = [
+  { img: saree, sizes: '(min-width: 900px) 58vw, 100vw' },
+  { img: bridal, sizes: '(min-width: 900px) 42vw, 100vw' },
+  { img: suits, sizes: '(min-width: 900px) 34vw, 100vw' },
+  { img: everyday, sizes: '(min-width: 900px) 66vw, 100vw' },
+  { img: winter, sizes: '(min-width: 900px) 34vw, 100vw' },
+  { img: home, sizes: '(min-width: 900px) 34vw, 100vw' },
+];
+const categories = s.items.map((it, i) => ({ ...it, ...media[i] }));
+---
+<section id="services" class="section" aria-labelledby="services-title" data-testid="categories-section">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="eyebrow">{s.eyebrow}</p>
+        <h2 id="services-title" class="h2">{s.h2[0]}<em>{s.h2[1]}</em>{s.h2[2]}</h2>
+      </div>
+      <p class="lede">{s.lede}</p>
+    </div>
+    <div class="bento" data-reveal data-stagger>
+      {categories.map((c, i) => (
+        <a class={`tile tile--${i + 1}`} href={enquiry(c.item)} target="_blank" rel="noopener" data-testid={`category-tile-${i + 1}`} aria-label={`${c.title}: ${s.ctaLabel}`}>
+          <Image src={c.img} alt={c.alt} widths={[480, 800, 1200]} sizes={c.sizes} format="webp" quality={74} loading="lazy" />
+          <div class="tile__body">
+            <span class="tile__num">0{i + 1}</span>
+            <h3 class="tile__title">{c.title}</h3>
+            <p class="tile__desc">{c.desc}</p>
+            <span class="tile__cta">{s.cta} <Icon name="arrow" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

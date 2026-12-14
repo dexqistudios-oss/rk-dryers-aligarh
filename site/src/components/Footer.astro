@@ -1,0 +1,45 @@
+---
+import Logo from './brand/Logo.astro';
+import { business, links } from '../config/business';
+import { nav } from '../config/nav';
+import { t as tr, getLang } from '../i18n';
+import { content } from '../i18n/content';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+const f = content[lang].footer;
+const hours = content[lang].contact.hours;
+const year = new Date().getFullYear();
+---
+<footer class="footer on-dark" data-testid="site-footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <Logo />
+        <p class="footer__statement">{f.statement[0]}<em>{f.statement[1]}</em>{f.statement[2]}</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h2>{f.explore}</h2>
+          <ul>{nav.map((n) => <li><a class="link-u" href={n.href}>{t(`nav.${n.key}`)}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>{f.contact}</h2>
+          <ul>
+            <li><a class="link-u" href={links.tel} data-testid="footer-phone-link">{business.phoneDisplay}</a></li>
+            <li><a class="link-u" href={links.whatsapp(t('wa.quote'))} target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a class="link-u" href={links.maps} target="_blank" rel="noopener">{f.address}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>{f.hours}</h2>
+          <p>{hours}</p>
+          <p style="margin-top:0.6rem">{f.payments}</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>{f.rights(year)}</span>
+      <span>{f.place}</span>
+    </div>
+  </div>
+</footer>

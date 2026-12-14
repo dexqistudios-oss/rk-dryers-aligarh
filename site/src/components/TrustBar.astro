@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { getLang } from '../i18n';
+import { content } from '../i18n/content';
+const c = content[getLang(Astro.url)];
+const icons = ['calendar', 'heritage', 'pickup', 'express'] as const;
+const items = icons.map((icon, i) => ({ icon, label: c.trust.items[i] }));
+const words = c.marquee;
+---
+<section class="trust" aria-label={c.trust.label} data-testid="trust-bar">
+  <div class="wrap">
+    <ul>
+      {items.map((i) => <li><Icon name={i.icon} />{i.label}</li>)}
+    </ul>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {[0, 1].map(() => <div class="marquee__item">{words.map((w) => <><span>{w}</span><i></i></>)}</div>)}
+  </div>
+</div>

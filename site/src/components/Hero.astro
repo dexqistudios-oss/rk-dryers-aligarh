@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import heroImg from '../assets/images/hero-zari-saree.jpg';
+import { t as tr, getLang } from '../i18n';
+import { content } from '../i18n/content';
+import { links } from '../config/business';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+const c = content[lang].hero;
+const facts = ['hero.fact.pickup', 'hero.fact.express', 'hero.fact.turnaround'];
+---
+<section class="hero" aria-labelledby="hero-title" data-testid="hero-section">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1 id="hero-title">
+          <span class="hero__title">
+            {c.lines.map((l) => <span class="line"><span>{l}</span></span>)}
+            <span class="line"><span><em>{c.em}</em></span></span>
+          </span>
+          <span class="hero__sub fade-in">{c.sub}</span>
+        </h1>
+        <p class="hero__text fade-in">{t('hero.copy')}</p>
+        <div class="hero__ctas fade-in">
+          <a class="btn" href="#pricing" data-testid="hero-estimate-btn">{t('cta.estimate')}<Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={links.whatsapp(t('wa.pickup'))} target="_blank" rel="noopener" data-pickup-open data-testid="hero-pickup-btn">{t('cta.pickup')}</a>
+        </div>
+        <ul class="hero__facts fade-in" data-testid="hero-facts">
+          {facts.map((f) => <li>{t(f)}</li>)}
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__frame">
+          <Image src={heroImg} alt={c.alt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 900px) 40vw, 100vw" format="webp" quality={78} loading="eager" fetchpriority="high" />
+          <div class="hero__curtain" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

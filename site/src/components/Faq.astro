@@ -1,0 +1,22 @@
+---
+import { getLang } from '../i18n';
+import { content } from '../i18n/content';
+const c = content[getLang(Astro.url)].faq;
+const faqs = c.items();
+---
+<section class="section faq" aria-labelledby="faq-title" data-testid="faq-section">
+  <div class="wrap faq__grid">
+    <div data-reveal>
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="faq-title" class="h2">{c.h2[0]}<em>{c.h2[1]}</em>{c.h2[2]}</h2>
+    </div>
+    <div class="faq__list" data-reveal>
+      {faqs.map((f, i) => (
+        <details data-testid={`faq-item-${i + 1}`}>
+          <summary>{f.q}<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__answer"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

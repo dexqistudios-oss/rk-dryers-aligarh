@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import '../styles/calculator.css';
+import { categories, getCatalogue, formatPrice } from '../data/pricing';
+import { t as tr, getLang, plural } from '../i18n';
+import { content } from '../i18n/content';
+import { links } from '../config/business';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+const other = lang === 'hi' ? 'en' : 'hi';
+const h2 = content[lang].calc.h2;
+const items = getCatalogue();
+const groups = categories.map((c) => ({ key: c, items: items.filter((i) => i.category === c) })).filter((g) => g.items.length);
+const filters = ['all', ...categories];
+---
+<section id="pricing" class="section calc" aria-labelledby="calc-title" data-calc data-testid="calculator-section">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="eyebrow">{t('calc.eyebrow')}</p>
+        <h2 id="calc-title" class="h2">{h2[0]}<em>{h2[1]}</em>{h2[2]}</h2>
+      </div>
+      <p class="lede">{t('calc.copy')}</p>
+    </div>
+
+    <div class="calc__grid">
+      <div class="calc__main">
+        <div class="calc__tools">
+          <label class="calc__search">
+            <span class="sr-only">{t('calc.search')}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <input type="search" placeholder={t('calc.searchPlaceholder')} autocomplete="off" data-calc-search data-testid="calc-search-input" />
+          </label>
+          <div class="calc__filters" role="group" aria-label={t('calc.filters')}>
+            {filters.map((f, i) => (
+              <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f} data-testid={`calc-filter-${f}`}>{t(`calc.cat.${f}`)}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="calc__list" data-testid="calc-list">
+          {groups.map((g) => (
+            <div class="calc__group" data-group={g.key}>
+              <h3 class="calc__group-title">{t(`calc.cat.${g.key}`)}</h3>
+              <ul>
+                {g.items.map((p) => (
+                  <li class="calc-row" data-id={p.id} data-search={`${p.name.en} ${p.name.hi}`.toLowerCase()} data-testid={`calc-row-${p.id}`}>
+                    <div class="calc-row__info">
+                      <span class="calc-row__name">{p.name[lang]}</span>
+                      <span class="calc-row__hi" lang={other}>{p.name[other]}</span>
+                    </div>
+                    <div class="calc-row__price">
+                      <small>{t('calc.from')}</small>
+                      <span>{formatPrice(p.startingPrice)}</span>
+                      <small>{t(`calc.unit.${p.unit}`)}</small>
+                    </div>
+                    <div class="calc-row__ctrl">
+                      <button type="button" class="calc-add" data-act="add" aria-label={`${t('calc.add')} ${p.name[lang]}`} data-testid={`calc-add-${p.id}`}>{t('calc.add')}<span aria-hidden="true">+</span></button>
+                      <div class="stepper" hidden>
+                        <button type="button" data-act="dec" aria-label={`${t('calc.decrease')} ${p.name[lang]}`} data-testid={`calc-dec-${p.id}`}>−</button>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="0" aria-label={`${p.name[lang]} ${t('calc.quantity')}`} data-testid={`calc-qty-${p.id}`} />
+                        <button type="button" data-act="inc" aria-label={`${t('calc.increase')} ${p.name[lang]}`} data-testid={`calc-inc-${p.id}`}>+</button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p class="calc__empty" hidden data-calc-empty>{t('calc.empty')}</p>
+        </div>
+      </div>
+
+      <div class="calc-scrim" hidden data-calc-scrim></div>
+      <aside class="calc-summary" id="calc-summary" aria-labelledby="calc-summary-title" data-calc-summary data-testid="calc-summary">
+        <div class="calc-summary__head">
+          <h3 id="calc-summary-title">{t('calc.summary')}</h3>
+          <button type="button" class="calc-summary__close" aria-label={t('calc.close')} data-calc-close>×</button>
+        </div>
+        <p class="calc-summary__none" data-calc-none>{t('calc.none')}</p>
+        <ul class="calc-lines" data-calc-lines data-testid="calc-lines"></ul>
+        <dl class="calc-totals">
+          <div><dt>{t('calc.units')}</dt><dd data-calc-units data-testid="calc-units">0</dd></div>
+          <div class="calc-totals__main"><dt>{t('calc.total')}</dt><dd data-calc-total data-testid="calc-total">₹0</dd></div>
+        </dl>
+        <p class="calc-summary__note" data-testid="calc-disclaimer">{t('calc.disclaimer')}</p>
+        <a class="btn calc-wa is-disabled" aria-disabled="true" role="link" target="_blank" rel="noopener" data-calc-wa data-testid="calc-whatsapp-btn"><Icon name="whatsapp" />{t('calc.whatsapp')}</a>
+        <a class="btn btn--outline-light calc-pickup" href={links.whatsapp(t('wa.pickup'))} target="_blank" rel="noopener" data-pickup-open data-testid="calc-pickup-btn"><Icon name="pickup" />{t('cta.pickupShort')}</a>
+        <div class="calc-summary__actions">
+          <button type="button" class="btn btn--ghost btn--sm" disabled data-calc-copy data-testid="calc-copy-btn">{t('calc.copyBtn')}</button>
+          <button type="button" class="btn btn--ghost btn--sm" disabled data-calc-clear data-testid="calc-clear-btn">{t('calc.clear')}</button>
+        </div>
+        <p class="calc-status" role="status" aria-live="polite" data-calc-status></p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="calc-bar" data-calc-bar data-testid="calc-mobile-bar">
+    <button type="button" class="calc-bar__toggle" aria-expanded="false" aria-controls="calc-summary" data-calc-toggle data-testid="calc-bar-toggle">
+      <span><strong data-calc-bar-total>₹0</strong><small data-calc-bar-units>{plural(0, lang)}</small></span>
+      <em data-calc-toggle-label>{t('calc.view')}</em>
+    </button>
+    <a class="calc-bar__wa" target="_blank" rel="noopener" data-calc-wa data-testid="calc-bar-whatsapp"><Icon name="whatsapp" /><span class="sr-only">{t('calc.whatsapp')}</span>WhatsApp</a>
+  </div>
+</section>
+
+<script>
+  import '../scripts/calculator.ts';
+</script>

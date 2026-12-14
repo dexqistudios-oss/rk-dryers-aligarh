@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { business, links } from '../config/business';
+import { t as tr, getLang } from '../i18n';
+import { content } from '../i18n/content';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+const c = content[lang].contact;
+---
+<section id="contact" class="section contact" aria-labelledby="contact-title" data-testid="contact-section">
+  <div class="wrap contact__grid">
+    <div data-reveal>
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="contact-title" class="h2">{c.h2[0]}<em>{c.h2[1]}</em>{c.h2[2]}</h2>
+      <p class="lede">{c.lede}</p>
+    </div>
+    <div class="contact__card" data-reveal>
+      <dl>
+        <div>
+          <dt>{business.name}</dt>
+          <dd><address style="font-style:normal" data-testid="contact-address">{c.address.map((l, i) => <>{l}{i < c.address.length - 1 && <br />}</>)}</address></dd>
+        </div>
+        <div><dt>{c.phone}</dt><dd><a class="link-u" href={links.tel} data-testid="contact-phone-link">{business.phoneDisplay}</a></dd></div>
+        <div><dt>{c.hoursLabel}</dt><dd data-testid="contact-hours">{c.hours}</dd></div>
+      </dl>
+      <div class="contact__btns">
+        <a class="btn btn--light" href={links.tel} data-testid="contact-call-btn"><Icon name="phone" />{t('cta.call')}</a>
+        <a class="btn btn--outline-light" href={links.whatsapp(t('wa.quote'))} target="_blank" rel="noopener" data-testid="contact-whatsapp-btn"><Icon name="whatsapp" />{t('cta.whatsapp')}</a>
+        <a class="btn btn--outline-light" href={links.maps} target="_blank" rel="noopener" data-testid="contact-maps-btn"><Icon name="pin" />{t('cta.findStore')}</a>
+      </div>
+    </div>
+  </div>
+</section>

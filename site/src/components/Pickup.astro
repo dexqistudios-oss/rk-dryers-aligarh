@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { links } from '../config/business';
+import { t as tr, getLang } from '../i18n';
+import { content } from '../i18n/content';
+const lang = getLang(Astro.url);
+const t = (k: string) => tr(k, lang);
+const c = content[lang].pickup;
+---
+<section class="section pickup on-dark" aria-labelledby="pickup-title" data-testid="pickup-section">
+  <div class="wrap pickup__grid">
+    <div data-reveal>
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="pickup-title" class="h2">{c.h2[0]}<em>{c.h2[1]}</em>{c.h2[2]}</h2>
+      <p class="lede">{c.lede}</p>
+      <div style="margin-top:2.25rem">
+        <a class="btn btn--light" href={links.whatsapp(t('wa.pickup'))} target="_blank" rel="noopener" data-pickup-open data-testid="pickup-request-btn"><Icon name="whatsapp" />{t('cta.pickup')}</a>
+      </div>
+    </div>
+    <ul class="pickup__list" data-reveal data-stagger>
+      {c.list.map((l) => <li>{l}</li>)}
+      <li class="pickup__note">{t('pk.disclaimer')}</li>
+    </ul>
+  </div>
+</section>
